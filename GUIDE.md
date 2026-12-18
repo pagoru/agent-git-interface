@@ -1,0 +1,20 @@
+# Start a new project
+
+1. Run `template/scripts/new-project.sh <dir> "<Name>"`. It copies `template/` into `<dir>`, replaces `{{NAME}}` and `{{SLUG}}`, and runs `git init`.
+2. Edit `docs/info.md` (what the project is) and `docs/vision/` if you want one. Humans own these.
+3. Create the GitHub repo and push `master`.
+4. Run `sh scripts/init-issues.sh` in the checkout. It creates the orphan `issues` branch from `issues-branch/` and pushes it. Then delete `issues-branch/` and `scripts/init-issues.sh` from `master`.
+5. Pick your stack. For Rust + Tauri + React see [STACK.md](STACK.md). Otherwise adapt `development.md` and the workflows.
+6. File the first issues on the `issues` branch, then let agents work them.
+
+## Day to day
+
+- A person describes an idea in chat. The agent files or finds an issue first, then works it.
+- Agents open a PR per issue, run the checks, update docs in the same PR, and close the issue after merge.
+- Releases: merge to `master` builds a canary. A `v*` tag builds a stable release.
+
+## Customize
+
+- Issue `area` values and `type` values: edit `issues-branch/README.md` and `TEMPLATE.md`.
+- Branch types (`feat`, `fix`, `docs`, `chore`): edit `docs/agents.md`.
+- Docs size limit (4 KB): edit `docs/docs-guidelines.md`.

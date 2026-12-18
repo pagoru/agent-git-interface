@@ -1,0 +1,31 @@
+# agent-git-interface
+
+A template for projects designed by humans and developed by AI agents, with git as the only interface. It is extracted from [pagoru/brisa](https://github.com/pagoru/brisa). Take notes from it when you start a new project.
+
+## The idea
+
+- People set vision, look and decisions. Agents write code, docs, tests and pull requests.
+- Everything an agent needs is in the repo: docs on `master`, issues on an orphan `issues` branch, CI in `.github`.
+- One issue, one branch, one pull request.
+
+## What is inside
+
+| Path | What it is |
+| --- | --- |
+| [template/](template/) | Files to copy into a new project |
+| [template/AGENTS.md](template/AGENTS.md) | Rules agents read first |
+| [template/docs/](template/docs/README.md) | Docs skeleton: index, agents, issues, guidelines, development, releases, git hygiene |
+| [template/issues-branch/](template/issues-branch/README.md) | Contents of the orphan `issues` branch |
+| [template/.github/](template/.github/) | CI check, canary and release workflows, PR template |
+| [template/scripts/](template/scripts/) | `new-project.sh`, `init-issues.sh` |
+| [GUIDE.md](GUIDE.md) | Step by step: start a new project from this template |
+| [STACK.md](STACK.md) | The Rust (Tauri) + React layout and `project.json` |
+
+## Quick start
+
+```sh
+git clone https://github.com/pagoru/agent-git-interface
+sh agent-git-interface/template/scripts/new-project.sh ~/code/my-app "My App"
+```
+
+Then follow [GUIDE.md](GUIDE.md).
