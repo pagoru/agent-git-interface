@@ -2,7 +2,7 @@
 
 1. Run `template/scripts/new-project.sh <dir> "<Name>"`. It copies `template/` into `<dir>`, replaces `{{NAME}}` and `{{SLUG}}`, and runs `git init`.
 2. Edit `docs/info.md` (what the project is) and `docs/vision/` if you want one. Humans own these.
-3. Create the GitHub repo and push `master`.
+3. Add a `LICENSE` with the license you want: the template asks for none. Create the GitHub repo and push `master`.
 4. Run `sh scripts/init-issues.sh` in the checkout. It creates the orphan `issues` branch from `issues-branch/` and pushes it. Then delete `issues-branch/` and `scripts/init-issues.sh` from `master`.
 5. Pick your stack. For Rust + Tauri + React see [STACK.md](STACK.md). Otherwise adapt `development.md` and the workflows.
 6. File the first issues on the `issues` branch, then let agents work them.

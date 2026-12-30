@@ -29,3 +29,8 @@ sh agent-git-interface/template/scripts/new-project.sh ~/code/my-app "My App"
 ```
 
 Then follow [GUIDE.md](GUIDE.md).
+
+## License
+
+- **What you copy into your project**, everything in [template/](template/): [CC0 1.0](LICENSES/CC0-1.0.txt). Use it for anything, with no credit needed, and give your project the license you want.
+- **The rest**, such as this page and the guides: [CC BY-SA 4.0](LICENSE).
