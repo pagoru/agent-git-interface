@@ -15,7 +15,7 @@ A template for projects designed by humans and developed by AI agents, with git 
 | [template/](template/) | Files to copy into a new project |
 | [template/AGENTS.md](template/AGENTS.md) | Rules agents read first |
 | [template/docs/](template/docs/README.md) | Docs skeleton: index, agents, issues, guidelines, development, releases, git hygiene |
-| [template/docs/ui/](template/docs/ui/README.md) | Lona, the interface docs shared by Brisa and Tierra |
+| [template/docs/ui/](template/docs/ui/README.md) | Piel, the interface docs shared by Brisa and Tierra |
 | [template/issues-branch/](template/issues-branch/README.md) | Contents of the orphan `issues` branch |
 | [template/.github/](template/.github/) | CI check, canary and release workflows, PR template |
 | [template/scripts/](template/scripts/) | `new-project.sh`, `init-issues.sh` |
