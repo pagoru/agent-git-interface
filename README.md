@@ -16,17 +16,19 @@ A template for projects designed by humans and developed by AI agents, with git 
 | [template/AGENTS.md](template/AGENTS.md) | Rules agents read first |
 | [template/docs/](template/docs/README.md) | Docs skeleton: index, agents, issues, guidelines, development, releases, git hygiene |
 | [template/docs/ui/](template/docs/ui/README.md) | The interface docs shared by Brisa and Tierra |
+| [template/app/](template/app/) | A starter app with that interface: window, Settings and updates |
 | [template/issues-branch/](template/issues-branch/README.md) | Contents of the orphan `issues` branch |
 | [template/.github/](template/.github/) | CI check, canary and release workflows, PR template |
 | [template/scripts/](template/scripts/) | `new-project.sh`, `init-issues.sh` |
 | [GUIDE.md](GUIDE.md) | Step by step: start a new project from this template |
-| [STACK.md](STACK.md) | The Rust (Tauri) + React layout and `project.json` |
+| [STACK.md](STACK.md) | The Rust (Tauri) + React starter app and `project.json` |
 
 ## Quick start
 
 ```sh
 git clone https://github.com/pagoru/hamaca
 sh hamaca/template/scripts/new-project.sh ~/code/my-app "My App"
+cd ~/code/my-app && npm ci && npm run app
 ```
 
-Then follow [GUIDE.md](GUIDE.md).
+The last line opens the app. It needs what [development.md](template/docs/development.md) lists. Then follow [GUIDE.md](GUIDE.md).

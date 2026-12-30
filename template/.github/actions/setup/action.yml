@@ -1,0 +1,24 @@
+name: Set up
+description: Node, Rust and the system libraries that every workflow needs
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+    - name: System libraries
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends $(sed 's/#.*//' app/apt.txt) webkit2gtk-driver xvfb dbus-x11
+    # The version and components in rust-toolchain.toml.
+    - name: Rust
+      shell: bash
+      run: rustup toolchain install
+    - uses: Swatinem/rust-cache@v2
+      with:
+        workspaces: app/core
+    - shell: bash
+      run: npm ci

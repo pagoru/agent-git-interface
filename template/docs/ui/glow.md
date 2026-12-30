@@ -1,6 +1,6 @@
 # Glow
 
-Soft blobs of color drift behind the title bar, the gaps and the cards without code. It tells projects apart at a glance.
+Soft blobs of color behind the title bar, the gaps and the cards without code. {{NAME}} starts with four that hold still, in tones of its accent (`app/client/app.css`). An app with projects can color them per project, to tell those apart at a glance.
 
 ## Colors
 
@@ -31,6 +31,8 @@ Soft blobs of color drift behind the title bar, the gaps and the cards without c
 
 ## Motion
 
+Optional. If they drift:
+
 - The blobs are plain gradients that only move: no blur filter and no repaint.
 - They move 6 times a second, in steps. See [speed.md](speed.md).
 - They hold still while the mouse or the keyboard is in use, while another app is in front, with reduced motion, and in a window above about 1920 by 1200 CSS pixels.
@@ -38,4 +40,6 @@ Soft blobs of color drift behind the title bar, the gaps and the cards without c
 
 ## Settings
 
-On or off, intensity, speed and number of tones, under Appearance.
+On or off and strength, under Appearance. Speed and number of tones, where the app has them.
+
+The [window's border](window.md#the-border) takes the same colors. With moving blobs a mask fails in WebKitGTK: end the veil 1 px before the edge instead, so that the bare glow shows there.

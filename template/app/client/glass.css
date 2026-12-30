@@ -1,0 +1,20 @@
+/*
+ * One glass for everything that floats. Imported last, so that it holds over each part's own look.
+ * A new dialog takes one of these classes and needs no style for it. See docs/ui/glass.md.
+ */
+:root :is(.settings, .dialog, .search) {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  border-radius: calc(var(--radius) + 4px);
+  background: color-mix(in srgb, var(--island) var(--panel, 62%), transparent);
+  box-shadow: 0 16px 48px #0006;
+  /* On the box, not on a `::before`: there WebKitGTK also blurs what the dialog itself holds. */
+  -webkit-backdrop-filter: blur(var(--panel-blur, 18px)) saturate(1.4);
+  backdrop-filter: blur(var(--panel-blur, 18px)) saturate(1.4);
+}
+
+/* One light shade behind all of them. */
+.backdrop { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: #0005; }
+
+:root .settings .group { background: color-mix(in srgb, var(--island) 55%, transparent); }
+:root .settings :is(select, .query, input:not([type="range"], .query input)) { background-color: color-mix(in srgb, var(--window) 70%, transparent); }

@@ -1,0 +1,137 @@
+/* The window, its border and what every card shares. Colors come from tokens.css. */
+* { box-sizing: border-box; }
+
+/* `clip`, not `hidden`: with `hidden` the web view still scrolls the window to a field that takes the focus. */
+html, body, #root { height: 100%; margin: 0; overflow: clip; }
+
+body {
+  background: var(--window);
+  color: var(--text);
+  font: 13px/1.4 var(--font-ui);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+/* Window: a title bar, and cards below it. */
+.app {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  height: 100%;
+  padding: var(--gap);
+}
+main { display: flex; flex: 1; gap: var(--gap); min-height: 0; }
+
+/* The glow (::before) and the window's 1 px border (::after) are the same colors in the same places. */
+.app::before, .app::after {
+  --l: var(--glow-lightness);
+  --c: var(--glow-chroma);
+  --strength: var(--glow-strength, 0.55);
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(480px 260px at 8% 0, oklch(from var(--glow-color) var(--l) min(c, var(--c)) h / var(--strength)), transparent),
+    radial-gradient(620px 260px at 55% -40px, oklch(from var(--glow-color) var(--l) min(c, var(--c)) calc(h + 20) / var(--strength)), transparent),
+    radial-gradient(420px 260px at 100% 40px, oklch(from var(--glow-color) var(--l) min(c, var(--c)) calc(h - 15) / var(--strength)), transparent),
+    radial-gradient(700px 260px at 30% 100%, oklch(from var(--glow-color) var(--l) min(c, var(--c)) calc(h + 10) / var(--strength)), transparent);
+  pointer-events: none;
+}
+.app::after { display: none; }
+:root[data-glow="false"] .app::before { display: none; }
+
+/* Linux: the window is transparent and the page draws the rounded corners and the border. See docs/ui/window.md. */
+html.round, html.round body { background: transparent; }
+/* One clip for everything, so that menus and dialogs cannot go past the corners. */
+html.round body { border-radius: calc(var(--radius) + var(--gap)); contain: paint; }
+html.round #root { background: var(--window); border-radius: inherit; }
+/* Nothing is drawn until the settings are in, or the first radius can stay on screen. */
+html:not(.ready) body { visibility: hidden; }
+/* Gray, for where there is no glow. Over everything, so that dialogs stay inside the line. */
+html.round body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* And the glow's color on top of it, more vivid. */
+html.round:not([data-glow="false"]) .app::after {
+  --l: var(--edge-lightness);
+  --c: var(--edge-chroma);
+  --strength: 1;
+  display: block;
+  z-index: 100;
+  padding: 1px;
+  border-radius: calc(var(--radius) + var(--gap));
+  /* Only the 1 px of padding stays. */
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* Title bar */
+.titlebar { display: flex; flex: none; align-items: center; gap: 4px; height: 34px; padding: 0 2px; color: var(--text-strong); white-space: nowrap; }
+/* Room for the three window buttons of macOS. */
+html.mac .titlebar { padding-left: 76px; }
+.titlebar .logo { flex: none; width: 20px; height: 20px; margin: 0 4px 0 6px; }
+
+/* Cards */
+.card { padding: 12px; overflow: auto; border-radius: var(--radius); background: var(--island); }
+.side { flex: none; width: 240px; }
+.work { flex: 1; min-width: 0; }
+
+/* Text */
+h2, h3, h4, p { margin: 0; }
+h2 { color: var(--text-strong); font-size: 13px; font-weight: 600; }
+.card h2 + p { margin: 4px 0 12px; }
+code, .mono { font-family: var(--font-code); font-size: 12px; }
+.dim { color: var(--text-dim); }
+.error { color: var(--error); }
+.grow { flex: 1; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* Buttons and fields */
+button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+button svg { flex: none; }
+button:hover:enabled { background: var(--hover); }
+button:disabled { opacity: 0.5; }
+button.line { border-color: var(--border); background: var(--input); }
+button.line:hover:enabled { background: var(--raised); }
+button.primary { padding: 4px 12px; background: var(--button); color: #fff; }
+button.primary:hover:enabled { background: color-mix(in srgb, var(--button) 88%, #fff); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input, select {
+  height: 28px;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--input);
+  color: inherit;
+  font: inherit;
+}
+input[type="range"] { padding: 0; border: 0; accent-color: var(--accent); background: none; }
+input[type="color"] { width: 48px; padding: 2px; }
+
+/* WebKitGTK paints its own scrollbars over menus and dialogs. Styled ones stay in their element. */
+.linux ::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+.linux ::-webkit-scrollbar-corner { background: transparent; }
+.linux ::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 4px; background: color-mix(in srgb, var(--text) 25%, transparent) content-box; }
+.linux ::-webkit-scrollbar-thumb:is(:hover, :active) { background: color-mix(in srgb, var(--text) 50%, transparent) content-box; }

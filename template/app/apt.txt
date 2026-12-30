@@ -1,0 +1,7 @@
+# What the app needs to build on Debian and Ubuntu.
+build-essential
+file
+libwebkit2gtk-4.1-dev
+librsvg2-dev
+patchelf
+pkg-config
