@@ -1,6 +1,6 @@
-# Piel: the interface
+# Interface
 
-Piel is the look and behavior shared by [Brisa](https://github.com/pagoru/brisa) and [Tierra](https://github.com/pagoru/tierra): rounded cards on a darker window, a soft glow in the app's color, and glass for what floats. The name is Spanish for skin.
+The look and behavior shared by [Brisa](https://github.com/pagoru/brisa) and [Tierra](https://github.com/pagoru/tierra) is rounded cards on a darker window, a soft glow in the app's color, and glass for what floats.
 
 {{NAME}} follows these docs. They are written for apps with a web view (Tauri + React), but the look works for any web page. If {{NAME}} has no interface, delete this folder and its row in [../README.md](../README.md).
 
