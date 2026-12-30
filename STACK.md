@@ -7,7 +7,7 @@ Used by Brisa. Optional: the agent workflow works with any stack.
 | Path | Contents |
 | --- | --- |
 | `app/core/` | Rust: Tauri commands, files, git, terminals, settings. `Cargo.toml`, `tauri.conf.json` |
-| `app/client/` | React + TypeScript UI, built with Vite. CSS tokens in one file (`tokens.css`) |
+| `app/client/` | React + TypeScript UI, built with Vite. CSS tokens in one file (`tokens.css`), see [the interface docs](template/docs/ui/README.md) |
 | `app/release/` | Install scripts packed into releases |
 | `docs/` | All docs |
 | `scripts/` | Repo scripts |
