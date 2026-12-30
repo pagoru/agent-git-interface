@@ -32,7 +32,6 @@ jobs:
       - name: Make a project
         run: |
           sh template/scripts/new-project.sh project "My App"
-          # GitHub's own ${{ }} is not a placeholder.
           if grep -rnE '\{\{(NAME|SLUG|ENV)\}\}' project; then exit 1; fi
           test -z "$(find project/docs -name '*.md' -size +4k)"
       - uses: actions/setup-node@v4
