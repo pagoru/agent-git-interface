@@ -1,4 +1,4 @@
-# agent-git-interface
+# Hamaca
 
 A template for projects designed by humans and developed by AI agents, with git as the only interface. It is extracted from [pagoru/brisa](https://github.com/pagoru/brisa). Take notes from it when you start a new project.
 
@@ -15,6 +15,7 @@ A template for projects designed by humans and developed by AI agents, with git 
 | [template/](template/) | Files to copy into a new project |
 | [template/AGENTS.md](template/AGENTS.md) | Rules agents read first |
 | [template/docs/](template/docs/README.md) | Docs skeleton: index, agents, issues, guidelines, development, releases, git hygiene |
+| [template/docs/ui/](template/docs/ui/README.md) | The interface docs shared by Brisa and Tierra |
 | [template/issues-branch/](template/issues-branch/README.md) | Contents of the orphan `issues` branch |
 | [template/.github/](template/.github/) | CI check, canary and release workflows, PR template |
 | [template/scripts/](template/scripts/) | `new-project.sh`, `init-issues.sh` |
@@ -24,8 +25,8 @@ A template for projects designed by humans and developed by AI agents, with git 
 ## Quick start
 
 ```sh
-git clone https://github.com/pagoru/agent-git-interface
-sh agent-git-interface/template/scripts/new-project.sh ~/code/my-app "My App"
+git clone https://github.com/pagoru/hamaca
+sh hamaca/template/scripts/new-project.sh ~/code/my-app "My App"
 ```
 
 Then follow [GUIDE.md](GUIDE.md).
