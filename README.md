@@ -25,10 +25,12 @@ A template for projects designed by humans and developed by AI agents, with git 
 
 ## Quick start
 
+The last line opens the new app. It needs what [development.md](template/docs/development.md) lists.
+
 ```sh
 git clone https://github.com/pagoru/hamaca
 sh hamaca/template/scripts/new-project.sh ~/code/my-app "My App"
 cd ~/code/my-app && npm ci && npm run app
 ```
 
-The last line opens the app. It needs what [development.md](template/docs/development.md) lists. Then follow [GUIDE.md](GUIDE.md).
+Then follow [GUIDE.md](GUIDE.md).
