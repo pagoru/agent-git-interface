@@ -8,7 +8,6 @@ import "./app.css";
 import "./settings/settings.css";
 import "./glass.css";
 
-watchRoundedWindow();
 document.documentElement.classList.toggle("mac", MAC);
 // The web view's own menu (with Reload) only stays where text is typed or selected.
 window.addEventListener("contextmenu", (e) => {
@@ -16,8 +15,8 @@ window.addEventListener("contextmenu", (e) => {
   if (!typing && !getSelection()?.toString()) e.preventDefault();
 });
 
-// Settings first, so that nothing shows in the default look. A failure there never blocks the app.
-void loadSettings().finally(() => {
+// The window's shape and the settings first, so that nothing shows in the default look. A failure never blocks the app.
+void Promise.allSettled([watchRoundedWindow(), loadSettings()]).then(() => {
   // The window shows from here on (app.css).
   document.documentElement.classList.add("ready");
   createRoot(document.getElementById("root")!).render(<App />);

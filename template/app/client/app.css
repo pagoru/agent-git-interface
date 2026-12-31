@@ -51,8 +51,9 @@ html.round body { border-radius: calc(var(--radius) + var(--gap)); contain: pain
 html.round #root { background: var(--window); border-radius: inherit; }
 /* Nothing is drawn until the settings are in, or the first radius can stay on screen. */
 html:not(.ready) body { visibility: hidden; }
+html.round .app::after { border-radius: calc(var(--radius) + var(--gap)); }
 /* Gray, for where there is no glow. Over everything, so that dialogs stay inside the line. */
-html.round body::after {
+html.edge body::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -62,14 +63,13 @@ html.round body::after {
   pointer-events: none;
 }
 /* And the glow's color on top of it, more vivid. */
-html.round:not([data-glow="false"]) .app::after {
+html.edge:not([data-glow="false"]) .app::after {
   --l: var(--edge-lightness);
   --c: var(--edge-chroma);
   --strength: 1;
   display: block;
   z-index: 100;
   padding: 1px;
-  border-radius: calc(var(--radius) + var(--gap));
   /* Only the 1 px of padding stays. */
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
