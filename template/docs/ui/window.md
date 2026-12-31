@@ -35,6 +35,14 @@ html.round body::after {
 
 Without a compositor the corners show black.
 
+### Not with NVIDIA
+
+WebKitGTK does not repaint a transparent window right with NVIDIA's driver (seen on Fedora Wayland, RTX 2070 Super). The window flashes and whole sections go see through, showing the desktop behind.
+
+- If `/proc/driver/nvidia/version` exists, build the window opaque, with its own background color, and never send `round`: it stays square.
+- Keep an environment variable to force it either way, for testing.
+- Also set `WEBKIT_DISABLE_DMABUF_RENDERER=1` there, before the first window, or it can stay blank.
+
 ## Scrollbars on Linux
 
 WebKitGTK's own float over the content and can show through menus and dialogs. Bars with `::-webkit-scrollbar` styles are painted with their element, so they do not.
