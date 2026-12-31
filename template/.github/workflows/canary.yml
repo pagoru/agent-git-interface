@@ -16,73 +16,29 @@ concurrency:
   group: canary
   cancel-in-progress: true
 
-# CI builds start from a clean checkout, so incremental compilation only costs time and cache space.
 env:
-  CARGO_INCREMENTAL: "0"
+  # CI builds start from a clean checkout, so incremental compilation only costs time and cache space.
   CARGO_PROFILE_LOCAL_INCREMENTAL: "false"
-  CARGO_TERM_COLOR: never
-  NO_STRIP: "true"
 
 jobs:
   build:
-    timeout-minutes: 25
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: macos
-            runner: macos-latest
-            args: --bundles app
+            runner: macos-latest # Apple Silicon only, no Intel build.
+            package: {{SLUG}}-macos.tar.gz
           - os: linux
             runner: ubuntu-22.04
-            args: --bundles appimage
+            package: {{SLUG}}-linux-x64.tar.gz
     runs-on: ${{ matrix.runner }}
-    defaults:
-      run:
-        shell: bash
     steps:
       - uses: actions/checkout@v7
-      - name: Linux libraries
-        if: matrix.os == 'linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
-      - uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-          cache: true
-      - name: Rust
-        run: |
-          rustup toolchain install stable --profile minimal
-          rustup default stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: app/core
-          key: canary
-          cache-on-failure: true
+      - uses: ./.github/actions/setup
       - name: Build
-        run: |
-          deno install
-          printf '{ "build": { "beforeBuildCommand": "deno task build:fast" }, "bundle": { "macOS": { "signingIdentity": "-" } } }' > canary.json
-          deno task tauri build ${{ matrix.args }} --config "$PWD/canary.json" -- --profile local
-      - name: Package
-        run: |
-          mkdir -p package dist-release
-          echo "https://github.com/$GITHUB_REPOSITORY.git" > package/origin
-          echo "canary" > package/version
-          out=app/core/target/local/bundle
-          if [ "${{ matrix.os }}" = macos ]; then
-            cp -R "$out/macos/{{NAME}}.app" package/
-            cp app/release/install.sh package/
-            cp app/{{SLUG}}.sh package/{{SLUG}}
-            tar -czf dist-release/{{SLUG}}-macos.tar.gz -C package .
-          else
-            cp "$out"/appimage/*.AppImage package/{{NAME}}.AppImage
-            cp app/release/install.sh app/release/desktop.sh package/
-            cp app/core/icons/128x128@2x.png package/{{SLUG}}.png
-            cp app/{{SLUG}}.sh package/{{SLUG}}
-            tar -czf dist-release/{{SLUG}}-linux-x64.tar.gz -C package .
-          fi
+        run: sh app/release/package.sh local "$GITHUB_SHA" "dist-release/${{ matrix.package }}"
       - uses: actions/upload-artifact@v7
         with:
           name: canary-${{ matrix.os }}
@@ -100,12 +56,11 @@ jobs:
         with:
           path: files
           merge-multiple: true
-      # The commit file is what the app compares with master before it downloads.
+      # The app reads the commit from the release's target.
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "$GITHUB_SHA" > files/canary-commit.txt
           gh release delete canary --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
           gh release create canary files/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "Canary" --notes "Latest master, $GITHUB_SHA. Used by the canary update channel."

@@ -2,7 +2,7 @@
 
 The look and behavior shared by [Brisa](https://github.com/pagoru/brisa) and [Tierra](https://github.com/pagoru/tierra) is rounded cards on a darker window, a soft glow in the app's color, and glass for what floats.
 
-{{NAME}} follows these docs. They are written for apps with a web view (Tauri + React), but the look works for any web page. If {{NAME}} has no interface, delete this folder and its row in [../README.md](../README.md).
+{{NAME}} follows these docs. `app/client/` starts with the window, its border, the glass, Settings and Updates already working. The rest is described here for when it is needed. The look works for any web page. If {{NAME}} has no interface, delete `app/`, this folder and its row in [../README.md](../README.md).
 
 | Doc | What it covers |
 | --- | --- |
@@ -15,6 +15,7 @@ The look and behavior shared by [Brisa](https://github.com/pagoru/brisa) and [Ti
 | [narrow.md](narrow.md) | Cards and windows with little room |
 | [tasks.md](tasks.md) | Progress, errors and other feedback |
 | [settings.md](settings.md) | The Settings dialog and its file |
+| [updates.md](updates.md) | Updating from Settings, and building here |
 | [speed.md](speed.md) | Motion, redraws, long lists |
 | [window.md](window.md) | Frameless windows, corners, scrollbars per system |
 | [logo.md](logo.md) | How to draw the mark |

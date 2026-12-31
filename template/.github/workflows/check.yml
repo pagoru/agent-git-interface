@@ -5,17 +5,30 @@ on:
   push:
     branches: [master]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # No debug symbols: they make the build slower and its cache several times larger.
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Typecheck
-        run: npx tsc
-      - name: Build client
-        run: npx vite build --config app/client/vite.config.ts
+      - uses: actions/checkout@v7
+      - name: Docs stay small
+        run: test -z "$(find docs -name '*.md' -size +4k)"
+      - uses: ./.github/actions/setup
+      - name: Typecheck and build the client
+        run: npm run build
+      - run: cargo fmt --manifest-path app/core/Cargo.toml --check
+      - run: cargo clippy --manifest-path app/core/Cargo.toml --all-targets --locked -- -D warnings
+      - run: npm test
+      - run: npx tauri build --debug --no-bundle
+      - run: npm run test:window

@@ -1,9 +1,9 @@
 # Workflows
 
-Written for Rust + Tauri + React (see the root `STACK.md`). Adapt the build steps for another stack, keep the structure.
+Written for the Rust + Tauri + React app in `app/`. Adapt the build steps for another stack, keep the structure. All of them start with `../actions/setup`.
 
-- `check.yml`: typecheck and build on PRs and `master`.
+- `check.yml`: typecheck, lint, tests and the window test on PRs and `master`.
 - `canary.yml`: every non-docs push to `master` builds and replaces the `canary` prerelease.
 - `release.yml`: `v*` tag (or manual run with a tag) builds all platforms, then publishes one release.
 
-`{{NAME}}` and `{{SLUG}}` are replaced by `scripts/new-project.sh`. `app/release/` and `app/{{SLUG}}.sh` (install scripts) are yours to write.
+`app/release/package.sh` does the building and packing, so a build on someone's computer is the same.

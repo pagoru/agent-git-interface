@@ -1,5 +1,12 @@
 node_modules/
 dist/
 app/core/target/
+app/core/gen/
 .DS_Store
 .env
+# `npm run icons` also makes these, for phones and the Windows store.
+app/core/icons/android/
+app/core/icons/ios/
+app/core/icons/64x64.png
+app/core/icons/Square*
+app/core/icons/StoreLogo.png

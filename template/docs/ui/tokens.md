@@ -1,13 +1,13 @@
 # Tokens
 
-Every color, the radius and the gap are CSS variables in one file, `app/client/tokens.css`. To start, copy the block below and change `--accent` and `--button`.
+Every color, the radius and the gap are CSS variables in one file, `app/client/tokens.css`. To give {{NAME}} its color, change `--accent` and `--button` there, and the default of `appearance.accent` in `app/client/settings/schema.ts`. The main ones:
 
 ```css
 :root {
   --radius: 8px; /* the only corner radius: cards, tabs, buttons, menus, rows */
   --gap: 6px;    /* between cards, and from them to the window's edge */
-  --accent: #3574f0;
-  --button: #2459d0; /* the accent, dark enough for white text */
+  --accent: #8457d9;
+  --button: #6b41bd; /* the accent, dark enough for white text */
   --font-ui: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
   --font-code: Monaco, "DejaVu Sans Mono", "JetBrains Mono", monospace;
 }
@@ -46,7 +46,7 @@ Every color, the radius and the gap are CSS variables in one file, `app/client/t
   --text: #27282e;
   --text-strong: #000000;
   --text-dim: #5f6370;
-  --error: #db3b4b;
+  --error: #c4283a;
 }
 ```
 
@@ -69,7 +69,7 @@ Every color, the radius and the gap are CSS variables in one file, `app/client/t
 | Brisa | Blue, `#3574f0` |
 | Tierra | Green, `#3a9d5d` (button `#2a7a48`) |
 
-Give {{NAME}} a color that neither has. On a light accent, such as amber, buttons have dark text.
+{{NAME}} starts with violet, `#8457d9`. Give it a color that no other app has. On a light accent, such as amber, buttons have dark text.
 
 ## Rules
 

@@ -1,0 +1,5 @@
+# The Rust that CI and every build use, also "Build here" in Settings. rustup gets it by itself.
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

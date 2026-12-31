@@ -27,14 +27,14 @@ jobs:
         include:
           - os: macos
             runner: macos-latest # Apple Silicon only, no Intel build.
-            args: --bundles app,dmg
+            package: {{SLUG}}-macos.tar.gz
           - os: linux
             runner: ubuntu-22.04
-            args: --bundles appimage,deb
+            package: {{SLUG}}-linux-x64.tar.gz
           - os: windows
             runner: windows-latest
-            args: --bundles nsis
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
     defaults:
       run:
         shell: bash
@@ -43,59 +43,18 @@ jobs:
       - name: Check the tag
         if: env.TAG != ''
         run: '[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]'
-      - name: Linux libraries
-        if: matrix.os == 'linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
-      - uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-      - name: Rust
-        run: |
-          rustup toolchain install stable --profile minimal
-          rustup default stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: app/core
+      - uses: ./.github/actions/setup
       - name: Build
+        if: matrix.os != 'windows'
+        run: sh app/release/package.sh release "${TAG:-v0.0.0}" "dist-release/${{ matrix.package }}"
+      - name: Build the installer
+        if: matrix.os == 'windows'
         run: |
-          deno install
-          # The tag is the version. The "-" signs the macOS app for this build only (ad hoc).
           version=${TAG#v}
-          printf '{ %s"bundle": { "macOS": { "signingIdentity": "-" } } }' \
-            "${version:+\"version\": \"$version\", }" > release.json
-          deno task tauri build ${{ matrix.args }} --config "$PWD/release.json"
-      - name: Package
-        run: |
-          mkdir -p package dist-release
-          echo "https://github.com/$GITHUB_REPOSITORY.git" > package/origin
-          echo "${TAG:-v0.0.0}" > package/version
-          out=app/core/target
-          case "${{ matrix.os }}" in
-            macos)
-              bundle=$out/release/bundle
-              cp -R "$bundle/macos/{{NAME}}.app" package/
-              cp app/release/install.sh package/
-              cp app/{{SLUG}}.sh package/{{SLUG}}
-              tar -czf dist-release/{{SLUG}}-macos.tar.gz -C package .
-              cp "$bundle"/dmg/*.dmg dist-release/
-              ;;
-            linux)
-              cp "$out"/release/bundle/appimage/*.AppImage package/{{NAME}}.AppImage
-              cp app/release/install.sh app/release/desktop.sh package/
-              cp app/core/icons/128x128@2x.png package/{{SLUG}}.png
-              cp app/{{SLUG}}.sh package/{{SLUG}}
-              tar -czf dist-release/{{SLUG}}-linux-x64.tar.gz -C package .
-              cp "$out"/release/bundle/deb/*.deb dist-release/
-              ;;
-            windows)
-              cp "$out"/release/bundle/nsis/*-setup.exe package/{{NAME}}-setup.exe
-              cp app/release/install.ps1 app/release/{{SLUG}}.ps1 app/release/{{SLUG}}.cmd package/
-              (cd package && 7z a -tzip ../dist-release/{{SLUG}}-windows-x64.zip . > /dev/null)
-              cp "$out"/release/bundle/nsis/*-setup.exe dist-release/
-              ;;
-          esac
+          echo "{ \"version\": \"${version:-0.0.0}\" }" > release.json
+          npx tauri build --bundles nsis --config release.json
+          mkdir -p dist-release
+          cp app/core/target/release/bundle/nsis/*-setup.exe dist-release/{{SLUG}}-windows-x64-setup.exe
       - uses: actions/upload-artifact@v7
         with:
           name: {{SLUG}}-${{ matrix.os }}
